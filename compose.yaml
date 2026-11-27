@@ -1,0 +1,15 @@
+services:
+  agent-engine:
+    build: .
+    container_name: agent-dev-engine
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - LLM_PROVIDER=mock
+      - GENERATED_PROJECTS_DIR=./generated_projects
+    volumes:
+      - ./generated_projects:/app/generated_projects
+    restart: unless-stopped
