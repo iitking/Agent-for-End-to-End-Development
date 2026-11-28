@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # LLM settings
-    llm_provider: str = "mock"  # mock, openai, anthropic, gemini, ollama
+    llm_provider: str = "builtin"  # builtin (no key needed), openai, anthropic
     llm_api_key: Optional[str] = None
     llm_model: str = "gpt-4o-mini"
     llm_api_base: Optional[str] = None

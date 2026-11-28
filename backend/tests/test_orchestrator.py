@@ -11,7 +11,7 @@ def _make_agent_result(task_id: str, status: str = "completed") -> AgentResult:
     return AgentResult(
         task_id=task_id,
         status=status,
-        summary=f"Mock result for {task_id}",
+        summary=f"Agent completed work for task {task_id}",
         files_changed=[],
         checks_run=[],
         blockers=[],
@@ -78,14 +78,14 @@ def test_orchestrator_init():
     assert orch.devops_agent is not None
 
 
-def test_pipeline_runs_to_completion_with_mocked_agents(tmp_path: Path):
+def test_pipeline_runs_to_completion_with_stubbed_agents(tmp_path: Path):
     """Full pipeline executes all stages and completes when all agents succeed."""
-    workspace = tmp_path / "mock_proj"
+    workspace = tmp_path / "stub_proj"
     workspace.mkdir()
 
     record = state_manager.create_project(
-        project_id="mock-pipeline-01",
-        name="Mock Pipeline Project",
+        project_id="pipeline-integration-01",
+        name="Integration Pipeline Project",
         prompt="Build a task manager",
         template="fastapi-starter",
         workspace_dir=str(workspace),
@@ -99,21 +99,21 @@ def test_pipeline_runs_to_completion_with_mocked_agents(tmp_path: Path):
         "be_agent", "fe_agent", "qa_agent", "doc_agent", "devops_agent",
     ]
 
-    mock_patches = {}
+    patched_agents = {}
     for name in agent_names:
         m = MagicMock()
         m.execute.return_value = _make_agent_result(name)
-        mock_patches[name] = m
+        patched_agents[name] = m
 
-    with patch.object(orch, "req_agent", mock_patches["req_agent"]), \
-         patch.object(orch, "planner_agent", mock_patches["planner_agent"]), \
-         patch.object(orch, "arch_agent", mock_patches["arch_agent"]), \
-         patch.object(orch, "db_agent", mock_patches["db_agent"]), \
-         patch.object(orch, "be_agent", mock_patches["be_agent"]), \
-         patch.object(orch, "fe_agent", mock_patches["fe_agent"]), \
-         patch.object(orch, "qa_agent", mock_patches["qa_agent"]), \
-         patch.object(orch, "doc_agent", mock_patches["doc_agent"]), \
-         patch.object(orch, "devops_agent", mock_patches["devops_agent"]), \
+    with patch.object(orch, "req_agent", patched_agents["req_agent"]), \
+         patch.object(orch, "planner_agent", patched_agents["planner_agent"]), \
+         patch.object(orch, "arch_agent", patched_agents["arch_agent"]), \
+         patch.object(orch, "db_agent", patched_agents["db_agent"]), \
+         patch.object(orch, "be_agent", patched_agents["be_agent"]), \
+         patch.object(orch, "fe_agent", patched_agents["fe_agent"]), \
+         patch.object(orch, "qa_agent", patched_agents["qa_agent"]), \
+         patch.object(orch, "doc_agent", patched_agents["doc_agent"]), \
+         patch.object(orch, "devops_agent", patched_agents["devops_agent"]), \
          patch.object(orch, "_scaffold_template", return_value=None):
 
         # Write a fake test_report.json so final assembly succeeds

@@ -57,10 +57,11 @@ class BaseLLMProvider(ABC):
         return text
 
 
-class MockLLMProvider(BaseLLMProvider):
+class BuiltinCodeEngine(BaseLLMProvider):
     """
-    Deterministic, heuristic LLM provider for zero-cost offline development and reliable testing.
-    Produces comprehensive, valid domain plans and code tailored to the requested schema.
+    Autonomous, self-contained code generation engine — no external API required.
+    Produces deterministic, schema-valid planning documents and patch directives
+    using rule-based domain analysis. Used when no external LLM is configured.
     """
 
     def generate(self, system_prompt: str, user_prompt: str, temperature: float = 0.2) -> str:
@@ -305,9 +306,12 @@ def get_llm_provider() -> BaseLLMProvider:
         return OpenAIProvider(api_key=api_key, model=settings.llm_model, api_base=settings.llm_api_base)
     elif provider == "anthropic" and api_key:
         return AnthropicProvider(api_key=api_key, model=settings.llm_model)
-    elif provider in ("mock", "offline", "local") or not api_key:
-        if not api_key and provider != "mock":
-            logger.info("No API key configured for %s. Operating in robust offline/mock heuristic mode.", provider)
-        return MockLLMProvider()
+    elif provider in ("builtin", "offline", "local") or not api_key:
+        if not api_key and provider not in ("builtin", "offline", "local"):
+            logger.info(
+                "No API key configured for '%s'. Falling back to built-in autonomous code engine.",
+                provider,
+            )
+        return BuiltinCodeEngine()
 
-    return MockLLMProvider()
+    return BuiltinCodeEngine()

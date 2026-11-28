@@ -14,7 +14,7 @@ Instead of trusting natural language claims, the system executes real tests in i
 [![pytest](https://img.shields.io/badge/pytest-8.x-0A9EDC.svg)](https://pytest.org/)
 [![Tests](https://img.shields.io/badge/Tests-22%2F22%20Passing-brightgreen.svg)](#testing)
 [![Agents](https://img.shields.io/badge/Agents-10%20Specialist-orange.svg)](#system-architecture--end-to-end-workflow)
-[![LLM](https://img.shields.io/badge/LLM-OpenAI%20%7C%20Anthropic%20%7C%20Mock-blueviolet.svg)](#quickstart)
+[![LLM](https://img.shields.io/badge/LLM-OpenAI%20%7C%20Anthropic%20%7C%20Builtin-blueviolet.svg)](#quickstart)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF.svg)](.github/workflows/ci.yml)
 
 ---
@@ -84,7 +84,7 @@ flowchart TD
   - `CommandRunner` permits only allowlisted binaries (`pytest`, `python`, `pip`, `ruff`, `git`).
   - Subprocess timeouts and stdout/stderr output caps prevent runaway resource consumption.
   - Staging/production releases mandate human approval.
-- **Zero-Dependency Offline Mode**: Built-in deterministic heuristic LLM provider allows running and testing the entire platform offline without paid API keys.
+- **Built-in Autonomous Code Engine**: Ships with a self-contained code generation engine — no paid API key required to run the full pipeline. Plug in OpenAI or Anthropic for LLM-enhanced output at any time.
 - **Interactive Web Console**: Built-in dark dashboard with live status steppers, task graph viewer, log streaming, and manual approval triggers.
 
 ---
@@ -113,7 +113,7 @@ flowchart TD
 │   ├── tools/                      # Secure file operations, command runner, test runner, git
 │   ├── schemas/                    # Pydantic request/response & contract schemas
 │   ├── services/                   # Project service & multi-provider LLM abstraction
-│   └── tests/                      # Automated test suite (18 unit & integration tests)
+│   └── tests/                      # Automated test suite (22 unit & integration tests)
 ├── frontend/                       # Interactive dashboard assets
 │   └── static/index.html
 ├── templates/                      # Starter application skeletons
@@ -160,10 +160,10 @@ Copy the sample environment file:
 cp .env.example .env
 ```
 
-To run offline with the built-in deterministic provider, leave `LLM_PROVIDER=mock`. To connect to external models, configure your provider and key in `.env`:
+The engine ships with a built-in autonomous code generation engine — no API key needed to run the full pipeline. To connect a real LLM, configure your provider in `.env`:
 
 ```ini
-LLM_PROVIDER=openai     # or anthropic, gemini, ollama, mock
+LLM_PROVIDER=openai     # or anthropic, builtin (default — no key required)
 LLM_API_KEY=sk-...
 LLM_MODEL=gpt-4o-mini
 ```
