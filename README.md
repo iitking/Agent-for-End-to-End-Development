@@ -6,6 +6,19 @@ Instead of trusting natural language claims, the system executes real tests in i
 
 ---
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
+[![Pydantic](https://img.shields.io/badge/Pydantic-V2-E92063.svg)](https://docs.pydantic.dev/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
+[![pytest](https://img.shields.io/badge/pytest-8.x-0A9EDC.svg)](https://pytest.org/)
+[![Tests](https://img.shields.io/badge/Tests-22%2F22%20Passing-brightgreen.svg)](#testing)
+[![Agents](https://img.shields.io/badge/Agents-10%20Specialist-orange.svg)](#system-architecture--end-to-end-workflow)
+[![LLM](https://img.shields.io/badge/LLM-OpenAI%20%7C%20Anthropic%20%7C%20Mock-blueviolet.svg)](#quickstart)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF.svg)](.github/workflows/ci.yml)
+
+---
+
 ## System Architecture & End-to-End Workflow
 
 ```mermaid
