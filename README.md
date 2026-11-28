@@ -1,11 +1,5 @@
 # Agent for End-to-End Development
 
-An autonomous software engineering and delivery platform powered by multi-agent coordination. The system converts high-level natural language requirements into fully planned, architected, generated, tested, self-repaired, and packaged applications.
-
-Instead of trusting natural language claims, the system executes real tests in isolated workspaces, captures actual exit codes and command outputs, applies bounded self-repair patches on failures, and enforces approval gates before releases.
-
----
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
@@ -16,6 +10,10 @@ Instead of trusting natural language claims, the system executes real tests in i
 [![Agents](https://img.shields.io/badge/Agents-10%20Specialist-orange.svg)](#system-architecture--end-to-end-workflow)
 [![LLM](https://img.shields.io/badge/LLM-OpenAI%20%7C%20Anthropic%20%7C%20Builtin-blueviolet.svg)](#quickstart)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF.svg)](.github/workflows/ci.yml)
+
+An autonomous software engineering and delivery platform powered by multi-agent coordination. The system converts high-level natural language requirements into fully planned, architected, generated, tested, self-repaired, and packaged applications.
+
+Instead of trusting natural language claims, the system executes real tests in isolated workspaces, captures actual exit codes and command outputs, applies bounded self-repair patches on failures, and enforces approval gates before releases.
 
 ---
 
