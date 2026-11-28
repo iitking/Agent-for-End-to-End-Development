@@ -1,19 +1,16 @@
-import json
+"""
+Agent execution tests — all backend imports are deferred inside test bodies
+so pytest collection does not block on heavy import chains.
+"""
 from pathlib import Path
-from backend.agents.architect_agent import ArchitectAgent
-from backend.agents.backend_agent import BackendAgent
-from backend.agents.database_agent import DatabaseAgent
-from backend.agents.devops_agent import DevOpsAgent
-from backend.agents.documentation_agent import DocumentationAgent
-from backend.agents.planner_agent import PlannerAgent
-from backend.agents.qa_agent import QAAgent
-from backend.agents.requirements_agent import RequirementsAgent
-from backend.schemas.agent_contract import AgentInput
-from backend.tools.command_runner import CommandRunner
-from backend.tools.file_manager import FileManager
 
 
 def test_requirements_agent_execution(tmp_path: Path):
+    from backend.agents.requirements_agent import RequirementsAgent
+    from backend.schemas.agent_contract import AgentInput
+    from backend.tools.command_runner import CommandRunner
+    from backend.tools.file_manager import FileManager
+
     fm = FileManager(tmp_path)
     cr = CommandRunner(tmp_path)
     agent = RequirementsAgent()
@@ -34,6 +31,12 @@ def test_requirements_agent_execution(tmp_path: Path):
 
 
 def test_planner_and_architect_agents(tmp_path: Path):
+    from backend.agents.architect_agent import ArchitectAgent
+    from backend.agents.planner_agent import PlannerAgent
+    from backend.schemas.agent_contract import AgentInput
+    from backend.tools.command_runner import CommandRunner
+    from backend.tools.file_manager import FileManager
+
     fm = FileManager(tmp_path)
     cr = CommandRunner(tmp_path)
 
@@ -58,6 +61,12 @@ def test_planner_and_architect_agents(tmp_path: Path):
 
 
 def test_devops_and_documentation_agents(tmp_path: Path):
+    from backend.agents.devops_agent import DevOpsAgent
+    from backend.agents.documentation_agent import DocumentationAgent
+    from backend.schemas.agent_contract import AgentInput
+    from backend.tools.command_runner import CommandRunner
+    from backend.tools.file_manager import FileManager
+
     fm = FileManager(tmp_path)
     cr = CommandRunner(tmp_path)
 
