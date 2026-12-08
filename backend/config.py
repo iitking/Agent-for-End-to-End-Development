@@ -18,9 +18,22 @@ class Settings(BaseSettings):
     # Guardrails and timeouts
     max_repair_attempts: int = 3
     task_timeout_seconds: int = 120
+    max_concurrent_runs: int = 5
+    max_request_bytes: int = 1_048_576  # 1 MiB payload limit
     generated_projects_dir: str = "./generated_projects"
     allow_docker_execution: bool = False
     enable_git_versioning: bool = True
+
+    # Caching
+    enable_cache: bool = True
+    cache_ttl_seconds: int = 300
+    cache_max_entries: int = 256
+
+    # Rate limiting
+    rate_limit_enabled: bool = True
+    rate_limit_requests: int = 60
+    rate_limit_create_requests: int = 10
+    rate_limit_window_seconds: int = 60
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -7,6 +7,7 @@ from typing import Any, Dict, Optional, Type
 from pydantic import BaseModel
 import httpx
 from backend.config import settings
+from backend.core.cache import llm_cache
 
 logger = logging.getLogger("services.llm_provider")
 
@@ -22,6 +23,32 @@ class BaseLLMProvider(ABC):
         """Generates a text completion given system and user prompts."""
         pass
 
+    def generate_cached(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.2,
+    ) -> str:
+        """Serves deterministic completions from the TTL cache when enabled."""
+        if not settings.enable_cache or temperature > 0.2:
+            return self.generate(system_prompt, user_prompt, temperature=temperature)
+
+        model_name = getattr(self, "model", self.__class__.__name__)
+        cache_key = llm_cache.build_key(
+            self.__class__.__name__,
+            model_name,
+            round(temperature, 2),
+            system_prompt,
+            user_prompt,
+        )
+        cached = llm_cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        result = self.generate(system_prompt, user_prompt, temperature=temperature)
+        llm_cache.set(cache_key, result, ttl_seconds=settings.cache_ttl_seconds)
+        return result
+
     def generate_structured(
         self,
         system_prompt: str,
@@ -36,7 +63,7 @@ class BaseLLMProvider(ABC):
             f"{json.dumps(schema.model_json_schema(), indent=2)}\n"
             f"Do not include markdown triple backticks around the JSON unless strictly necessary."
         )
-        raw_text = self.generate(system_prompt, enhanced_prompt, temperature=0.1)
+        raw_text = self.generate_cached(system_prompt, enhanced_prompt, temperature=0.1)
         cleaned_json = self._extract_json(raw_text)
         try:
             parsed = json.loads(cleaned_json)

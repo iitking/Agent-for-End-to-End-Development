@@ -3,6 +3,7 @@ import threading
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
+from backend.core.guardrails import OutputGuardrail
 from backend.schemas.project import (
     ArchitectureSpecification,
     FinalReport,
@@ -42,10 +43,11 @@ class ProjectRecord(BaseModel):
 
     def add_log(self, message: str):
         timestamp = utc_now().strftime("%H:%M:%S")
-        entry = f"[{timestamp}] {message}"
+        safe_message = OutputGuardrail.redact(message)
+        entry = f"[{timestamp}] {safe_message}"
         self.logs.append(entry)
         self.updated_at = utc_now()
-        logger.info("[Project %s] %s", self.project_id, message)
+        logger.info("[Project %s] %s", self.project_id, safe_message)
 
     def to_detail(self) -> ProjectDetail:
         return ProjectDetail(

@@ -1,5 +1,6 @@
 from typing import Dict
 from fastapi import APIRouter
+from backend.core.cache import llm_cache
 from backend.orchestrator.state import state_manager
 
 router = APIRouter(prefix="/api/v1/runs", tags=["Runs"])
@@ -19,4 +20,11 @@ def get_system_metrics() -> Dict:
         "failed": failed,
         "running": running,
         "success_rate": round((completed / total * 100), 1) if total > 0 else 0.0,
+        "cache": llm_cache.stats(),
     }
+
+
+@router.post("/cache/clear")
+def clear_llm_cache() -> Dict:
+    cleared = llm_cache.clear()
+    return {"cleared_entries": cleared, "cache": llm_cache.stats()}

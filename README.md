@@ -6,7 +6,7 @@
 [![Pydantic](https://img.shields.io/badge/Pydantic-V2-E92063.svg)](https://docs.pydantic.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
 [![pytest](https://img.shields.io/badge/pytest-8.x-0A9EDC.svg)](https://pytest.org/)
-[![Tests](https://img.shields.io/badge/Tests-22%2F22%20Passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/Tests-29%2F29%20Passing-brightgreen.svg)](#testing)
 [![Agents](https://img.shields.io/badge/Agents-10%20Specialist-orange.svg)](#system-architecture--end-to-end-workflow)
 [![LLM](https://img.shields.io/badge/LLM-OpenAI%20%7C%20Anthropic%20%7C%20Builtin-blueviolet.svg)](#quickstart)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF.svg)](.github/workflows/ci.yml)
@@ -111,7 +111,7 @@ flowchart TD
 │   ├── tools/                      # Secure file operations, command runner, test runner, git
 │   ├── schemas/                    # Pydantic request/response & contract schemas
 │   ├── services/                   # Project service & multi-provider LLM abstraction
-│   └── tests/                      # Automated test suite (22 unit & integration tests)
+│   └── tests/                      # Automated test suite (29 unit & integration tests)
 ├── frontend/                       # Interactive dashboard assets
 │   └── static/index.html
 ├── templates/                      # Starter application skeletons

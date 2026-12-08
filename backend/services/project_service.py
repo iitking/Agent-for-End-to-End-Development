@@ -25,6 +25,16 @@ class ProjectService:
     def create_and_start_project(self, request: ProjectCreateRequest) -> ProjectCreateResponse:
         SecurityPolicy.validate_project_request(request.name, request.prompt, request.template)
 
+        active_statuses = {
+            ProjectStatus.CREATED,
+            ProjectStatus.PLANNING,
+            ProjectStatus.GENERATING,
+            ProjectStatus.TESTING,
+            ProjectStatus.REPAIRING,
+        }
+        active_runs = sum(1 for p in state_manager.list_projects() if p.status in active_statuses)
+        SecurityPolicy.validate_concurrency(active_runs, settings.max_concurrent_runs)
+
         project_id = f"proj_{uuid.uuid4().hex[:8]}"
         workspace_dir = (settings.workspace_base_path / project_id).resolve()
         workspace_dir.mkdir(parents=True, exist_ok=True)
